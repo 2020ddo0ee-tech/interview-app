@@ -105,16 +105,16 @@
     color:var(--accent);margin-bottom:10px;
   }
   .qcard.tier2 .q-cat{color:var(--accent2)}
-  .qcard .q-kr{
-    font-size:clamp(17px,2.4vw,24px);font-weight:700;line-height:1.5;
-    letter-spacing:-.01em;word-break:keep-all;margin-bottom:14px;
-  }
   .qcard .q-en{
-    font-size:clamp(20px,2.9vw,30px);font-weight:800;line-height:1.45;
-    letter-spacing:-.015em;word-break:normal;color:var(--ink);
-    border-top:1.5px solid var(--line);padding-top:14px;
+    font-size:clamp(22px,3.2vw,36px);font-weight:800;line-height:1.4;
+    letter-spacing:-.015em;word-break:normal;color:var(--ink);margin-bottom:16px;
   }
-  .qcard.done .q-kr,.qcard.done .q-en{color:var(--ink-soft)}
+  .qcard .q-kr{
+    font-size:clamp(14px,1.8vw,18px);font-weight:500;line-height:1.6;
+    letter-spacing:-.01em;word-break:keep-all;color:var(--ink-soft);
+    border-top:1.5px solid var(--line);padding-top:12px;
+  }
+  .qcard.done .q-en,.qcard.done .q-kr{color:var(--ink-soft)}
   .check-toggle{
     position:absolute;top:18px;right:18px;
     width:42px;height:42px;border-radius:50%;border:2px solid var(--line);
@@ -373,8 +373,8 @@ function renderCard(dir){
   cardEl.innerHTML=`
     <button class="check-toggle ${state.checked[state.idx]?'on':''}" aria-label="완료">✓</button>
     <div class="q-cat">${q.cat}</div>
-    <div class="q-kr">${q.text}</div>
-    <div class="q-en">${q.en}</div>`;
+    <div class="q-en">${q.en}</div>
+    <div class="q-kr">${q.text}</div>`;
   cardEl.querySelector('.check-toggle').addEventListener('click',e=>{
     state.checked[state.idx]=!state.checked[state.idx];
     e.target.classList.toggle('on'); cardEl.classList.toggle('done');
@@ -561,4 +561,4 @@ async function renderRecList(){
 buildDots(); renderCard(0); updatePersonTitle(); renderRecList();
 </script>
 </body>
-</html>
+</html>ㅋ
